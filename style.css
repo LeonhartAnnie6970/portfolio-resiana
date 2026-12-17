@@ -1,0 +1,60 @@
+/* Minimal Custom CSS — Corporate Minimalist Theme */
+
+:root {
+  --bg-page: #F8FAFC;
+  --navy-primary: #1E3A8A;
+  --ink-dark: #0F172A;
+  --border-subtle: #E2E8F0;
+}
+
+/* Smooth scrolling offset for sticky navbar */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Subtle card hover elevation */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.12);
+  border-color: #CBD5E1;
+}
+
+/* Vertical timeline indicator dot */
+.timeline-dot {
+  position: absolute;
+  left: -1.85rem;
+  top: 0.35rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background-color: var(--navy-primary);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 2px var(--border-subtle);
+}
+
+/* Active navigation link highlight */
+.nav-link.active {
+  color: var(--navy-primary);
+  font-weight: 600;
+}
+
+/* Toast entrance */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-visible {
+  display: block;
+  animation: toastIn 0.2s ease-out forwards;
+}

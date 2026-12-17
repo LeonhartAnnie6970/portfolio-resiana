@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resiana Maharani, S.E., Ak., CA — Akuntan Profesional & Konsultan Pajak</title>
+  <meta
+    name="description"
+    content="Portofolio profesional Resiana Maharani — Akuntan bersertifikat CA & Brevet Pajak A/B dengan spesialisasi pelaporan keuangan PSAK, audit internal, dan kepatuhan pajak korporasi."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#F8FAFC',
+              navy: '#1E3A8A',
+              'navy-dark': '#172554',
+              ink: '#0F172A',
+              muted: '#475569',
+              border: '#E2E8F0',
+            },
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Merriweather"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased selection:bg-[#1E3A8A] selection:text-white">
+  <!-- 1. Navbar -->
+  <header
+    id="navbar"
+    class="sticky top-0 z-50 bg-[#F8FAFC]/90 backdrop-blur-md border-b border-[#E2E8F0] transition-shadow duration-200"
+  >
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand / Initials -->
+        <a href="#tentang" class="flex items-center gap-3 group">
+          <span
+            class="w-9 h-9 rounded-lg bg-[#1E3A8A] text-white font-serif font-bold text-sm flex items-center justify-center tracking-wider shadow-sm group-hover:bg-[#172554] transition-colors"
+          >
+            RM
+          </span>
+          <div class="leading-tight">
+            <span class="block font-semibold text-sm sm:text-base text-[#0F172A] tracking-tight">
+              Resiana Maharani
+            </span>
+            <span class="block text-[11px] text-slate-500 font-medium tracking-wide uppercase">
+              Akuntan · CA · BKP
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Navigasi utama">
+          <a href="#tentang" class="nav-link hover:text-[#1E3A8A] transition-colors" data-i18n="nav.about">Tentang</a>
+          <a href="#keahlian" class="nav-link hover:text-[#1E3A8A] transition-colors" data-i18n="nav.skills">Keahlian</a>
+          <a href="#pengalaman" class="nav-link hover:text-[#1E3A8A] transition-colors" data-i18n="nav.experience">Pengalaman</a>
+          <a href="#studi-kasus" class="nav-link hover:text-[#1E3A8A] transition-colors" data-i18n="nav.cases">Studi Kasus</a>
+          <a href="#kontak" class="nav-link hover:text-[#1E3A8A] transition-colors" data-i18n="nav.contact">Kontak</a>
+        </nav>
+
+        <!-- Right Controls: Language Toggle + Download CV -->
+        <div class="hidden md:flex items-center gap-3">
+          <button
+            id="lang-toggle"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[#E2E8F0] bg-white text-xs font-semibold text-slate-700 hover:border-[#1E3A8A] hover:text-[#1E3A8A] transition-colors"
+            aria-label="Ganti bahasa"
+          >
+            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+            </svg>
+            <span id="lang-label">ID</span>
+          </button>
+
+          <button
+            type="button"
+            data-action="download-cv"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1E3A8A] text-white text-sm font-medium hover:bg-[#172554] transition-all shadow-sm hover:shadow"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            <span data-i18n="nav.downloadCv">Unduh CV</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex md:hidden items-center gap-2">
+          <button
+            id="lang-toggle-mobile"
+            type="button"
+            class="px-2.5 py-1.5 rounded-md border border-[#E2E8F0] bg-white text-xs font-semibold text-slate-700"
+            aria-label="Ganti bahasa"
+          >
+            <span id="lang-label-mobile">ID</span>
+          </button>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="p-2 rounded-lg border border-[#E2E8F0] bg-white text-slate-700 hover:text-[#1E3A8A] focus:outline-none"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Buka menu navigasi"
+          >
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#E2E8F0] bg-white">
+      <div class="px-4 py-4 space-y-2 text-sm font-medium text-slate-700">
+        <a href="#tentang" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-slate-50 hover:text-[#1E3A8A]" data-i18n="nav.about">Tentang</a>
+        <a href="#keahlian" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-slate-50 hover:text-[#1E3A8A]" data-i18n="nav.skills">Keahlian</a>
+        <a href="#pengalaman" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-slate-50 hover:text-[#1E3A8A]" data-i18n="nav.experience">Pengalaman</a>
+        <a href="#studi-kasus" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-slate-50 hover:text-[#1E3A8A]" data-i18n="nav.cases">Studi Kasus</a>
+        <a href="#kontak" class="mobile-nav-link block px-3 py-2 rounded-md hover:bg-slate-50 hover:text-[#1E3A8A]" data-i18n="nav.contact">Kontak</a>
+        <div class="pt-2 border-t border-[#E2E8F0]">
+          <button
+            type="button"
+            data-action="download-cv"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1E3A8A] text-white text-sm font-medium hover:bg-[#172554] transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            <span data-i18n="nav.downloadCv">Unduh CV</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section id="tentang" class="py-16 sm:py-24 border-b border-[#E2E8F0] bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Text Content -->
+          <div class="lg:col-span-8 order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-[#E2E8F0] text-xs font-medium text-[#1E3A8A] mb-6">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              <span data-i18n="hero.badge">Tersedia untuk Konsultasi Keuangan & Perpajakan</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#0F172A] leading-tight tracking-tight">
+              Resiana Maharani, <span class="text-[#1E3A8A]">S.E., Ak., CA</span>
+            </h1>
+
+            <p class="mt-3 text-base sm:text-lg font-medium text-slate-600" data-i18n="hero.role">
+              Akuntan Korporasi Senior &amp; Konsultan Kepatuhan Pajak (Brevet A &amp; B)
+            </p>
+
+            <p class="mt-5 text-base text-slate-600 leading-relaxed max-w-2xl" data-i18n="hero.summary">
+              Membantu perusahaan bertumbuh dan UMKM menjaga akurasi laporan keuangan sesuai PSAK, meminimalkan risiko temuan audit, serta mengoptimalkan kepatuhan pajak secara transparan dan terukur selama lebih dari 7 tahun.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#kontak"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#1E3A8A] text-white text-sm font-semibold hover:bg-[#172554] transition-all shadow-sm hover:shadow"
+              >
+                <span data-i18n="hero.ctaContact">Hubungi Saya</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                data-action="download-cv"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] text-sm font-semibold hover:border-[#1E3A8A] hover:text-[#1E3A8A] transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3" />
+                </svg>
+                <span data-i18n="hero.ctaCv">Unduh CV</span>
+              </button>
+            </div>
+
+            <!-- Key Metrics Strip -->
+            <div class="mt-10 pt-8 border-t border-[#E2E8F0] grid grid-cols-3 gap-6 max-w-xl">
+              <div>
+                <p class="font-serif text-2xl font-bold text-[#1E3A8A]">7+ Thn</p>
+                <p class="mt-1 text-xs text-slate-500" data-i18n="hero.stat1">Pengalaman Akuntansi &amp; Pajak</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-bold text-[#1E3A8A]">30+</p>
+                <p class="mt-1 text-xs text-slate-500" data-i18n="hero.stat2">Entitas &amp; Proyek Audit</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-bold text-[#1E3A8A]">100%</p>
+                <p class="mt-1 text-xs text-slate-500" data-i18n="hero.stat3">Kepatuhan Pelaporan Tepat Waktu</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Photo Placeholder -->
+          <div class="lg:col-span-4 order-1 lg:order-2 flex justify-center lg:justify-end">
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72">
+              <div class="absolute inset-0 rounded-2xl bg-[#1E3A8A]/5 translate-x-3 translate-y-3 border border-[#E2E8F0]"></div>
+              <div
+                class="relative w-full h-full rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 border border-[#E2E8F0] overflow-hidden flex flex-col items-center justify-center shadow-sm"
+                role="img"
+                aria-label="Foto profil Resiana Maharani"
+              >
+                <!-- Clean Corporate Portrait Placeholder SVG -->
+                <svg class="w-36 h-36 text-[#1E3A8A]/80" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="60" cy="42" r="20" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.2" />
+                  <path
+                    d="M24 102C24 82.1177 40.1177 66 60 66C79.8823 66 96 82.1177 96 102"
+                    fill="currentColor"
+                    fill-opacity="0.12"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span class="mt-2 text-xs font-medium tracking-wide uppercase text-slate-500">
+                  Foto Profil Profesional
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ringkasan Keahlian & Tools -->
+    <section id="keahlian" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#1E3A8A]" data-i18n="skills.eyebrow">
+            Kompetensi Inti
+          </p>
+          <h2 class="mt-2 font-serif text-2xl sm:text-3xl font-bold text-[#0F172A]" data-i18n="skills.title">
+            Keahlian Akuntansi &amp; Perangkat Kerja
+          </h2>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="skills.subtitle">
+            Kombinasi ketelitian standar akuntansi keuangan, kepatuhan regulasi perpajakan Indonesia, serta penguasaan sistem ERP dan otomasi pelaporan.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Column 1: Kompetensi Akuntansi & Pajak -->
+          <div class="bg-white rounded-xl border border-[#E2E8F0] p-6 sm:p-8 card-hover">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 rounded-lg bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-[#0F172A]" data-i18n="skills.col1Title">
+                Kompetensi Akuntansi &amp; Pajak
+              </h3>
+            </div>
+
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#1E3A8A] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                </svg>
+                <div>
+                  <p class="font-semibold text-sm text-[#0F172A]" data-i18n="skills.c1Item1Title">Pelaporan Keuangan PSAK</p>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="skills.c1Item1Desc">Penyusunan neraca, laba rugi, arus kas, dan CALK sesuai PSAK Umum &amp; EMKM.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#1E3A8A] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                </svg>
+                <div>
+                  <p class="font-semibold text-sm text-[#0F172A]" data-i18n="skills.c1Item2Title">Audit Internal &amp; Pengendalian</p>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="skills.c1Item2Desc">Evaluasi SOP keuangan, pengujian kepatuhan transaksi, dan mitigasi selisih aset.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#1E3A8A] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                </svg>
+                <div>
+                  <p class="font-semibold text-sm text-[#0F172A]" data-i18n="skills.c1Item3Title">Rekonsiliasi Bank &amp; Buku Besar</p>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="skills.c1Item3Desc">Penyelarasan mutasi kas, piutang, dan utang usaha secara berkala tanpa backlog.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#1E3A8A] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                </svg>
+                <div>
+                  <p class="font-semibold text-sm text-[#0F172A]" data-i18n="skills.c1Item4Title">SPT Masa &amp; Tahunan</p>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="skills.c1Item4Desc">Perhitungan, penyetoran, dan pelaporan PPh 21/23/25/29, PPN, serta rekonsiliasi fiskal.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#1E3A8A] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                </svg>
+                <div>
+                  <p class="font-semibold text-sm text-[#0F172A]" data-i18n="skills.c1Item5Title">Analisis Rasio &amp; Arus Kas</p>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="skills.c1Item5Desc">Pemantauan likuiditas, profitabilitas, dan proyeksi anggaran untuk keputusan direksi.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 2: Software & Tools -->
+          <div class="bg-white rounded-xl border border-[#E2E8F0] p-6 sm:p-8 card-hover">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 rounded-lg bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17 9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-[#0F172A]" data-i18n="skills.col2Title">
+                Software &amp; Tools Akuntansi
+              </h3>
+            </div>
+
+            <div class="space-y-4">
+              <div class="p-3.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]/60 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-sm text-[#0F172A]">Microsoft Excel</p>
+                  <p class="text-xs text-slate-600 mt-0.5" data-i18n="skills.t1Desc">Advanced Formulas, Pivot Table, Power Query &amp; Macro VBA</p>
+                </div>
+                <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#1E3A8A]/10 text-[#1E3A8A] shrink-0">Mahir</span>
+              </div>
+
+              <div class="p-3.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]/60 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-sm text-[#0F172A]">Accurate Accounting (Online &amp; Desktop)</p>
+                  <p class="text-xs text-slate-600 mt-0.5" data-i18n="skills.t2Desc">Setup COA, multi-cabang, aset tetap, &amp; modul manufaktur</p>
+                </div>
+                <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#1E3A8A]/10 text-[#1E3A8A] shrink-0">Mahir</span>
+              </div>
+
+              <div class="p-3.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]/60 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-sm text-[#0F172A]">Mekari Jurnal.id</p>
+                  <p class="text-xs text-slate-600 mt-0.5" data-i18n="skills.t3Desc">Integrasi bank feed, faktur otomatis, &amp; laporan real-time</p>
+                </div>
+                <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#1E3A8A]/10 text-[#1E3A8A] shrink-0">Mahir</span>
+              </div>
+
+              <div class="p-3.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]/60 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-sm text-[#0F172A]">SAP Business One / FICO</p>
+                  <p class="text-xs text-slate-600 mt-0.5" data-i18n="skills.t4Desc">General Ledger, Accounts Payable/Receivable &amp; Month-End Closing</p>
+                </div>
+                <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-200 text-slate-700 shrink-0">Menengah+</span>
+              </div>
+
+              <div class="p-3.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]/60 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-sm text-[#0F172A]">Zahir Accounting &amp; e-Faktur / DJP Online</p>
+                  <p class="text-xs text-slate-600 mt-0.5" data-i18n="skills.t5Desc">Pembukuan ritel/dagang, e-Bupot Unifikasi &amp; pelaporan pajak</p>
+                </div>
+                <span class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#1E3A8A]/10 text-[#1E3A8A] shrink-0">Mahir</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Pengalaman Kerja & Sertifikasi -->
+    <section id="pengalaman" class="py-16 sm:py-20 bg-white border-y border-[#E2E8F0]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Left: Vertical Timeline Pengalaman Kerja -->
+          <div class="lg:col-span-7">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#1E3A8A]" data-i18n="exp.eyebrow">
+              Rekam Jejak Profesional
+            </p>
+            <h2 class="mt-2 font-serif text-2xl sm:text-3xl font-bold text-[#0F172A]" data-i18n="exp.title">
+              Pengalaman Kerja
+            </h2>
+
+            <div class="mt-8 relative pl-6 border-l-2 border-[#E2E8F0] space-y-10">
+              <!-- Job 1 -->
+              <article class="relative">
+                <span class="timeline-dot"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-serif text-lg font-bold text-[#0F172A]" data-i18n="exp.job1Title">
+                    Senior Accounting &amp; Tax Manager
+                  </h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-[#E2E8F0]">
+                    2022 – Sekarang
+                  </span>
+                </div>
+                <p class="text-sm font-medium text-[#1E3A8A] mt-1">PT Nusantara Distribusi Niaga · Jakarta</p>
+                <ul class="mt-3 space-y-2 text-sm text-slate-600 list-disc list-inside leading-relaxed">
+                  <li data-i18n="exp.job1B1">Mempercepat proses tutup buku bulanan (month-end closing) dari H+14 menjadi H+5 melalui standardisasi templat rekonsiliasi.</li>
+                  <li data-i18n="exp.job1B2">Memimpin audit laporan keuangan tahunan dengan hasil Wajar Tanpa Pengecualian (WTP) selama 3 tahun berturut-turut.</li>
+                  <li data-i18n="exp.job1B3">Mengidentifikasi koreksi pengkreditan Pajak Masukan yang menghemat beban kas pajak hingga 14% per tahun secara legal.</li>
+                </ul>
+              </article>
+
+              <!-- Job 2 -->
+              <article class="relative">
+                <span class="timeline-dot"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-serif text-lg font-bold text-[#0F172A]" data-i18n="exp.job2Title">
+                    Accounting &amp; Internal Audit Supervisor
+                  </h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-[#E2E8F0]">
+                    2019 – 2022
+                  </span>
+                </div>
+                <p class="text-sm font-medium text-[#1E3A8A] mt-1">PT Mitra Manufaktur Sejahtera · Tangerang</p>
+                <ul class="mt-3 space-y-2 text-sm text-slate-600 list-disc list-inside leading-relaxed">
+                  <li data-i18n="exp.job2B1">Menurunkan selisih pencatatan persediaan gudang dari 3,8% menjadi di bawah 0,4% dalam 6 bulan pasca implementasi SOP stok opname.</li>
+                  <li data-i18n="exp.job2B2">Mengelola migrasi pembukuan 4 lini produksi dari spreadsheet manual ke SAP Business One tanpa kehilangan data historis.</li>
+                </ul>
+              </article>
+
+              <!-- Job 3 -->
+              <article class="relative">
+                <span class="timeline-dot"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-serif text-lg font-bold text-[#0F172A]" data-i18n="exp.job3Title">
+                    External Auditor (Associate – Senior)
+                  </h3>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-[#E2E8F0]">
+                    2017 – 2019
+                  </span>
+                </div>
+                <p class="text-sm font-medium text-[#1E3A8A] mt-1">KAP Hendrawan &amp; Rekan · Jakarta</p>
+                <ul class="mt-3 space-y-2 text-sm text-slate-600 list-disc list-inside leading-relaxed">
+                  <li data-i18n="exp.job3B1">Melaksanakan audit laporan keuangan untuk lebih dari 18 klien sektor ritel, jasa konstruksi, dan logistik.</li>
+                  <li data-i18n="exp.job3B2">Menyusun kertas kerja pemeriksaan (audit working papers) dan rekomendasi pengendalian internal bagi manajemen klien.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right: Kartu Sertifikasi Resmi -->
+          <div class="lg:col-span-5">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#1E3A8A]" data-i18n="cert.eyebrow">
+              Kredensial Resmi
+            </p>
+            <h2 class="mt-2 font-serif text-2xl sm:text-3xl font-bold text-[#0F172A]" data-i18n="cert.title">
+              Sertifikasi &amp; Lisensi
+            </h2>
+
+            <div class="mt-8 space-y-4">
+              <!-- Cert 1 -->
+              <div class="p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] card-hover">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-[#1E3A8A] text-white flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0 1 12 21.5a12.083 12.083 0 0 1-6.16-10.922L12 14Z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-sm sm:text-base text-[#0F172A]">Chartered Accountant (CA)</h3>
+                      <p class="text-xs text-slate-600 mt-0.5">Ikatan Akuntan Indonesia (IAI)</p>
+                      <p class="text-xs text-slate-500 mt-1.5" data-i18n="cert.c1Desc">Akuntan Beregister Negara · Aktif</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-semibold text-[#1E3A8A] bg-white px-2.5 py-1 rounded border border-[#E2E8F0]">2020</span>
+                </div>
+              </div>
+
+              <!-- Cert 2 -->
+              <div class="p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] card-hover">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-[#1E3A8A] text-white flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-sm sm:text-base text-[#0F172A]">Brevet Pajak A &amp; B Terpadu</h3>
+                      <p class="text-xs text-slate-600 mt-0.5">Ikatan Konsultan Pajak Indonesia (IKPI)</p>
+                      <p class="text-xs text-slate-500 mt-1.5" data-i18n="cert.c2Desc">Perpajakan Orang Pribadi &amp; Badan</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-semibold text-[#1E3A8A] bg-white px-2.5 py-1 rounded border border-[#E2E8F0]">2019</span>
+                </div>
+              </div>
+
+              <!-- Cert 3 -->
+              <div class="p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] card-hover">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-[#1E3A8A] text-white flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-sm sm:text-base text-[#0F172A]">Certified Public Accountant (CPA)</h3>
+                      <p class="text-xs text-slate-600 mt-0.5">Institut Akuntan Publik Indonesia (IAPI)</p>
+                      <p class="text-xs text-slate-500 mt-1.5" data-i18n="cert.c3Desc">Kandidat / Lulus Ujian Inti Audit &amp; Asurans</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-semibold text-[#1E3A8A] bg-white px-2.5 py-1 rounded border border-[#E2E8F0]">2021</span>
+                </div>
+              </div>
+
+              <!-- Cert 4 -->
+              <div class="p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] card-hover">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-lg bg-slate-200 text-[#0F172A] flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-sm sm:text-base text-[#0F172A]">S1 Akuntansi &amp; PPAk</h3>
+                      <p class="text-xs text-slate-600 mt-0.5">Universitas Indonesia · Cum Laude</p>
+                      <p class="text-xs text-slate-500 mt-1.5" data-i18n="cert.c4Desc">Pendidikan Profesi Akuntansi</p>
+                    </div>
+                  </div>
+                  <span class="text-xs font-semibold text-slate-600 bg-white px-2.5 py-1 rounded border border-[#E2E8F0]">2017</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Studi Kasus / Proyek Anonim -->
+    <section id="studi-kasus" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#1E3A8A]" data-i18n="cases.eyebrow">
+            Dampak Nyata
+          </p>
+          <h2 class="mt-2 font-serif text-2xl sm:text-3xl font-bold text-[#0F172A]" data-i18n="cases.title">
+            Studi Kasus Terpilih (Anonim)
+          </h2>
+          <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="cases.subtitle">
+            Ringkasan penanganan masalah keuangan dan perpajakan dengan menjaga kerahasiaan penuh identitas klien.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Case 1 -->
+          <article class="bg-white rounded-xl border border-[#E2E8F0] p-6 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded bg-[#1E3A8A]/10 text-[#1E3A8A]" data-i18n="cases.k1Tag">
+                  Perusahaan Distribusi FMCG
+                </span>
+                <span class="text-xs text-slate-400 font-mono">#01</span>
+              </div>
+              <h3 class="font-serif text-base font-bold text-[#0F172A] mb-4" data-i18n="cases.k1Title">
+                Percepatan Tutup Buku &amp; Rekonsiliasi Multi-Rekening
+              </h3>
+
+              <div class="space-y-3 text-sm">
+                <div class="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-rose-700" data-i18n="cases.problemLabel">Masalah</span>
+                  <p class="text-slate-600 text-xs mt-1 leading-relaxed" data-i18n="cases.k1Problem">
+                    Laporan keuangan bulanan selalu terlambat hingga tanggal 20 karena 14 rekening bank cabang direkonsiliasi manual.
+                  </p>
+                </div>
+                <div class="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[#1E3A8A]" data-i18n="cases.solutionLabel">Solusi</span>
+                  <p class="text-slate-600 text-xs mt-1 leading-relaxed" data-i18n="cases.k1Solution">
+                    Merancang skema auto-matching via Power Query &amp; integrasi bank feed di Accurate Online beserta jadwal cut-off H+2.
+                  </p>
+                </div>
+                <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-800" data-i18n="cases.resultLabel">Hasil</span>
+                  <p class="text-slate-700 text-xs mt-1 leading-relaxed font-medium" data-i18n="cases.k1Result">
+                    Waktu closing terpangkas 65% (selesai H+5) dan selisih kas tak teridentifikasi turun menjadi nol.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="bg-white rounded-xl border border-[#E2E8F0] p-6 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded bg-[#1E3A8A]/10 text-[#1E3A8A]" data-i18n="cases.k2Tag">
+                  Grup F&amp;B (12 Outlet)
+                </span>
+                <span class="text-xs text-slate-400 font-mono">#02</span>
+              </div>
+              <h3 class="font-serif text-base font-bold text-[#0F172A] mb-4" data-i18n="cases.k2Title">
+                Restrukturisasi Pembukuan &amp; Kepatuhan Pajak
+              </h3>
+
+              <div class="space-y-3 text-sm">
+                <div class="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-rose-700" data-i18n="cases.problemLabel">Masalah</span>
+                  <p class="text-slate-600 text-xs mt-1 leading-relaxed" data-i18n="cases.k2Problem">
+                    Terbit SP2DK akibat ketidaksinkronan omzet POS dengan pelaporan SPT Masa PPN dan PPh Final.
+                  </p>
+                </div>
+                <div class="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[#1E3A8A]" data-i18n="cases.solutionLabel">Solusi</span>
+                  <p class="text-slate-600 text-xs mt-1 leading-relaxed" data-i18n="cases.k2Solution">
+                    Audit silang data POS vs mutasi QRIS/EDC, menyusun tanggapan resmi berbasis kertas kerja, dan menata ulang alur faktur di Jurnal.id.
+                  </p>
+                </div>
+                <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-800" data-i18n="cases.resultLabel">Hasil</span>
+                  <p class="text-slate-700 text-xs mt-1 leading-relaxed font-medium" data-i18n="cases.k2Result">
+                    Klarifikasi SP2DK diterima tanpa sanksi denda tambahan dan kepatuhan pelaporan pajak mencapai 100% tepat waktu.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case 3 -->
+          <article class="bg-white rounded-xl border border-[#E2E8F0] p-6 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded bg-[#1E3A8A]/10 text-[#1E3A8A]" data-i18n="cases.k3Tag">
+                  Startup Jasa B2B
+                </span>
+                <span class="text-xs text-slate-400 font-mono">#03</span>
+              </div>
+              <h3 class="font-serif text-base font-bold text-[#0F172A] mb-4" data-i18n="cases.k3Title">
+                Kesiapan Audit Laporan Keuangan untuk Pendanaan
+              </h3>
+
+              <div class="space-y-3 text-sm">
+                <div class="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-rose-700" data-i18n="cases.problemLabel">Masalah</span>
+                  <p class="text-slate-600 text-xs mt-1 leading-relaxed" data-i18n="cases.k3Problem">
+                    Pencatatan berbasis kas (cash basis) belum memenuhi standar PSAK saat perusahaan bersiap menjalani due diligence investor.
+                  </p>
+                </div>
+                <div class="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[#1E3A8A]" data-i18n="cases.solutionLabel">Solusi</span>
+                  <p class="text-slate-600 text-xs mt-1 leading-relaxed" data-i18n="cases.k3Solution">
+                    Konversi pembukuan ke accrual basis, pengakuan pendapatan kontrak (PSAK 72), serta penyusunan laporan komparatif 2 tahun.
+                  </p>
+                </div>
+                <div class="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-800" data-i18n="cases.resultLabel">Hasil</span>
+                  <p class="text-slate-700 text-xs mt-1 leading-relaxed font-medium" data-i18n="cases.k3Result">
+                    Memperoleh opini audit WTP dari KAP independen dan lolos proses financial due diligence tanpa temuan material.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Bagian Resource Gratis -->
+    <section class="py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-[#1E3A8A] text-white p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
+          <div class="max-w-2xl">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-widest text-blue-200 mb-2" data-i18n="resource.eyebrow">
+              Resource Gratis untuk Pelaku Usaha
+            </span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold" data-i18n="resource.title">
+              Template Cashflow Bulanan UMKM (Excel)
+            </h2>
+            <p class="mt-2 text-sm text-blue-100 leading-relaxed" data-i18n="resource.desc">
+              Format pencatatan arus kas masuk &amp; keluar yang siap pakai untuk memantau saldo operasional harian dan proyeksi kas bulanan usaha Anda.
+            </p>
+          </div>
+          <button
+            id="download-template-btn"
+            type="button"
+            class="inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-white text-[#1E3A8A] text-sm font-semibold hover:bg-blue-50 transition-colors shrink-0 shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            <span data-i18n="resource.cta">Unduh Template (.CSV / Excel)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Kontak & Footer -->
+    <section id="kontak" class="py-16 sm:py-20 bg-white border-t border-[#E2E8F0]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Direct Contact Info -->
+          <div class="lg:col-span-5">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#1E3A8A]" data-i18n="contact.eyebrow">
+              Diskusi &amp; Konsultasi
+            </p>
+            <h2 class="mt-2 font-serif text-2xl sm:text-3xl font-bold text-[#0F172A]" data-i18n="contact.title">
+              Mari Berdiskusi
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="contact.subtitle">
+              Terbuka untuk konsultasi pelaporan keuangan, pendampingan audit internal, maupun peran strategis di bidang akuntansi dan perpajakan.
+            </p>
+
+            <div class="mt-8 space-y-4">
+              <a
+                href="mailto:resiana.maharani@akuntanpro.id"
+                class="flex items-center gap-4 p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#1E3A8A] transition-colors group"
+              >
+                <div class="w-10 h-10 rounded-lg bg-white border border-[#E2E8F0] text-[#1E3A8A] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs text-slate-500">Email</span>
+                  <span class="text-sm font-semibold text-[#0F172A] group-hover:text-[#1E3A8A]">resiana.maharani@akuntanpro.id</span>
+                </div>
+              </a>
+
+              <a
+                href="https://www.linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-4 p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#1E3A8A] transition-colors group"
+              >
+                <div class="w-10 h-10 rounded-lg bg-white border border-[#E2E8F0] text-[#1E3A8A] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs text-slate-500">LinkedIn</span>
+                  <span class="text-sm font-semibold text-[#0F172A] group-hover:text-[#1E3A8A]">linkedin.com/in/resiana-maharani</span>
+                </div>
+              </a>
+
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-4 p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#1E3A8A] transition-colors group"
+              >
+                <div class="w-10 h-10 rounded-lg bg-white border border-[#E2E8F0] text-[#1E3A8A] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs text-slate-500">WhatsApp Bisnis</span>
+                  <span class="text-sm font-semibold text-[#0F172A] group-hover:text-[#1E3A8A]">+62 812-3456-7890</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Simple Contact Form -->
+          <div class="lg:col-span-7">
+            <form
+              id="contact-form"
+              novalidate
+              class="p-6 sm:p-8 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-5"
+            >
+              <div>
+                <label for="name" class="block text-sm font-semibold text-[#0F172A] mb-1.5" data-i18n="form.nameLabel">
+                  Nama Lengkap
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Contoh: Budi Santoso"
+                  data-i18n-placeholder="form.namePlaceholder"
+                  class="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-white text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition"
+                />
+                <p id="error-name" class="mt-1 text-xs text-rose-600 hidden"></p>
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-semibold text-[#0F172A] mb-1.5" data-i18n="form.emailLabel">
+                  Alamat Email
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="nama@perusahaan.co.id"
+                  data-i18n-placeholder="form.emailPlaceholder"
+                  class="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-white text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition"
+                />
+                <p id="error-email" class="mt-1 text-xs text-rose-600 hidden"></p>
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-semibold text-[#0F172A] mb-1.5" data-i18n="form.msgLabel">
+                  Pesan / Kebutuhan Konsultasi
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Ceritakan secara singkat kebutuhan akuntansi, audit, atau perpajakan Anda..."
+                  data-i18n-placeholder="form.msgPlaceholder"
+                  class="w-full px-4 py-2.5 rounded-lg border border-[#E2E8F0] bg-white text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] transition resize-y"
+                ></textarea>
+                <p id="error-message" class="mt-1 text-xs text-rose-600 hidden"></p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#1E3A8A] text-white text-sm font-semibold hover:bg-[#172554] transition-colors shadow-sm"
+                >
+                  <span data-i18n="form.submit">Kirim Pesan</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+                  </svg>
+                </button>
+                <p id="form-status" class="text-xs font-medium text-emerald-700 hidden" role="status"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#F8FAFC] border-t border-[#E2E8F0] py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>&copy; <span id="current-year"></span> Resiana Maharani, S.E., Ak., CA. <span data-i18n="footer.rights">Seluruh hak cipta dilindungi.</span></p>
+      <p data-i18n="footer.note">Disusun dengan standar kerahasiaan &amp; etika profesi akuntan.</p>
+    </div>
+  </footer>
+
+  <!-- Subtle Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-lg bg-[#0F172A] text-white px-4 py-3 text-xs sm:text-sm shadow-lg border border-slate-700"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
